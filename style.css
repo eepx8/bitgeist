@@ -1,0 +1,177 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+canvas {
+  display: block;
+}
+
+:root {
+  --bg: #0b0b0d;
+  --panel: #121216;
+  --text: #f2f3f7;
+  --muted: #a7adba;
+  --accent: #ff2a6d; /* hot pink */
+  --accent-2: #d81b60;
+  --border: #24242a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Bytesized", ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 18px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.05s ease, border-color .15s ease, background .15s ease;
+  font-family: "Bytesized", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  font-size: 18px;
+}
+.btn:hover {
+  border-color: #3a4050;
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  transition: background .2s ease, border-color .2s ease, transform .05s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+/* Outline button for start screen */
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--text);
+  transition: opacity .2s ease, transform .05s ease, border-color .2s ease, color .2s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.footer-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.footer-link:hover {
+  color: var(--muted);
+}
+
+/* Palette buttons */
+.palette-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 180px;
+}
+.btn-palette {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 180px;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-family: "Bytesized", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  font-size: 16px;
+}
+.btn-toggle {
+  width: 180px;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-family: "Bytesized", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  font-size: 16px;
+}
+.btn-palette .swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 10px);
+  gap: 2px;
+}
+.btn-palette .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 2px solid rgba(0,0,0,0.35);
+}
+.btn-palette .palette-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.btn-palette.active {
+  border-color: var(--accent);
+}
+
+.btn-toggle.active {
+  border-color: var(--accent);
+}
+
+/* Select */
+.select {
+  background: var(--panel);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  padding: 10px 12px;
+  font-family: "Bytesized", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  font-size: 16px;
+}
+
+/* Sliders */
+.slider,
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 150px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--accent);
+  outline: none;
+  border: 2px solid var(--border);
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--text);
+  border: 3px solid var(--panel);
+  cursor: pointer;
+}
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--text);
+  border: 3px solid var(--panel);
+  cursor: pointer;
+}
